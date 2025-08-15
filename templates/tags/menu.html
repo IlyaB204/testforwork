@@ -1,0 +1,20 @@
+<ul>
+    {% for item in items %}
+        {% if not item.parent %}  {# Начинаем с корневых элементов #}
+            <li>
+                {{ item.name }}
+                {% if item.child %}
+                {% with children=item.parent_children.all %}  {# Фиксим синтаксис #}
+                    {% if children %}  {# Проверка наличия детей #}
+                        <ul>
+                            {% for child in children %}
+                                <li>{{ child.name }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ul>
