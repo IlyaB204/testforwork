@@ -1,0 +1,15 @@
+<ul class="submenu">
+    {% for child in children %}
+        <li class="{% if child.is_active %}active{% endif %}">
+            <a href="{% if child.named_url %}{% url child.named_url %}{% else %}{{ child.url }}{% endif %}"
+               class="{% if child.is_active %}active{% endif %}">
+                {{ child.name }}
+                {% if child.children %} <span class="toggle">▶</span> {% endif %}
+            </a>
+
+            {% if child.children and child.should_expand %}
+                {% include "tags/menu_level.html" with children=child.children %}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
